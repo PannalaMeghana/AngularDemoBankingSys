@@ -1,0 +1,34 @@
+<div class="container mt-4">
+  <h3>Banking Accounts</h3>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Acc No</th>
+        <th>Name</th>
+        <th>Acc Type</th>
+        <th>Balance</th>
+        <th>Interest (2.5%)</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let acc of accounts"
+          [ngClass]="{'table-danger': !acc.accIsActive}">
+
+        <td>{{ acc.accNo }}</td>
+        <td>{{ acc.accGender | genderTitle }} {{ acc.accName }}</td>
+        <td>{{ acc.accType }}</td>
+        <td>{{ acc.accBalance | currency:'INR' }}</td>
+        <td>{{ calculateInterest(acc.accBalance) | number:'1.2-2' }}</td>
+        <td>
+          <span class="badge"
+                [ngClass]="acc.accIsActive ? 'bg-success' : 'bg-secondary'">
+            {{ acc.accIsActive ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
